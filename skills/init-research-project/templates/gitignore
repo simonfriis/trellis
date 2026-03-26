@@ -1,0 +1,51 @@
+# ── Sensitive Data ────────────────────────────────
+**/raw-identifiable/
+**/participant-tracking/
+**/credentials/
+config/data_paths.R
+config/.env
+config/*.local
+
+# ── R / renv ─────────────────────────────────────
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+manuscript/renv/library/
+manuscript/renv/staging/
+manuscript/renv/cellar/
+manuscript/renv/sandbox/
+
+# ── Quarto / LaTeX ───────────────────────────────
+manuscript/_book/
+manuscript/_freeze/
+manuscript/*_files/
+manuscript/*.tex
+manuscript/*.log
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.out
+
+# ── OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# ── DVC ──────────────────────────────────────────
+.dvc/cache
+.dvc/tmp
+
+# ── Release ──────────────────────────────────────
+_release/
+
+# ── Misc ─────────────────────────────────────────
+*.Rproj
+.env
+.env.*
+node_modules/
+__pycache__/
