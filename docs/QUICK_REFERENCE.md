@@ -1,6 +1,6 @@
 # Quick Reference
 
-## What `/init-research-project` Creates
+## What `/trellis:init-research-project` Creates
 
 ```
 my-project/

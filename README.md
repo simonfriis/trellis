@@ -94,7 +94,7 @@ This is the thing that ships. A self-contained Quarto + R + renv directory that 
 cd manuscript && Rscript -e 'renv::restore()' && quarto render paper.qmd
 ```
 
-When you're ready to publish, `/assemble-release` extracts `manuscript/` into a clean public repo, stripping all private materials.
+When you're ready to publish, `/trellis:assemble-release` extracts `manuscript/` into a clean public repo, stripping all private materials.
 
 ### 4. `.claude/` — The Agent Layer
 
@@ -127,7 +127,7 @@ A project doesn't exist in isolation. Here's the recommended architecture for yo
 │   │   └── docs/                   ← Project wiki
 │   │
 │   └── project-alpha-public/       ← Public replication package (public repo)
-│       └── ...                     ← Output of /assemble-release
+│       └── ...                     ← Output of /trellis:assemble-release
 │
 └── ~/.claude/
     └── plugins/                    ← This toolkit lives here (installed as plugin)
