@@ -72,16 +72,18 @@ my-project/
 
 ## Command Cheat Sheet
 
+When installed as a plugin, skills are namespaced with `trellis:`. If installed standalone via `install.sh`, omit the `trellis:` prefix.
+
 | Command | What it does |
 |---------|-------------|
-| `/init-research-project my-proj` | Create project (auto mode, preview first) |
-| `/init-research-project my-proj --interactive` | Create project (asks questions) |
-| `/init-research-project my-data --dataset` | Create shared dataset repo |
-| `/generate-companions materials/` | Create .md companions for all raw files |
-| `/generate-companions materials/instruments` | Just one subdirectory |
-| `/check-project` | Audit: missing companions, stale files, empty docs |
-| `/process-reviews` | Process new round of reviews |
-| `/assemble-release` | Build public replication package in `_release/` |
+| `/trellis:init-research-project my-proj` | Create project (auto mode, preview first) |
+| `/trellis:init-research-project my-proj --interactive` | Create project (asks questions) |
+| `/trellis:init-research-project my-data --dataset` | Create shared dataset repo |
+| `/trellis:generate-companions materials/` | Create .md companions for all raw files |
+| `/trellis:generate-companions materials/instruments` | Just one subdirectory |
+| `/trellis:check-project` | Audit: missing companions, stale files, empty docs |
+| `/trellis:process-reviews` | Process new round of reviews |
+| `/trellis:assemble-release` | Build public replication package in `_release/` |
 
 ## File Naming Conventions
 

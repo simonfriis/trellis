@@ -1,11 +1,11 @@
 # Contributing
 
-This toolkit is designed for quantitative social science, but the principles generalize. Contributions welcome.
+This toolkit is distributed as a Claude Code plugin. The plugin manifest lives at `.claude-plugin/plugin.json`; skills live in `skills/<name>/SKILL.md`. Contributions welcome.
 
 ## What would help most
 
 - **Field testing.** Use this on a real project and report what breaks, what's missing, and what's confusing.
-- **New skills.** If you find yourself doing the same thing in Claude Code repeatedly, it might belong here.
+- **New skills.** If you find yourself doing the same thing in Claude Code repeatedly, it might belong here. Add a new directory under `skills/` with a `SKILL.md`.
 - **Better templates.** The document templates (decision records, meeting notes, etc.) are starting points.
 - **Documentation.** Especially worked examples showing a project at various stages.
 

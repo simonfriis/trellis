@@ -4,17 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-Claude Code-native project scaffolding for quantitative social scientists. Five global skills (invoked as slash commands) that scaffold, document, audit, revise, and publish research projects. This is a toolkit distribution, not a research project itself — there is no build system, compiled code, or test suite.
+A Claude Code plugin for quantitative social scientists. Five skills (invoked as `/trellis:<name>` slash commands) that scaffold, document, audit, revise, and publish research projects. This is a toolkit distribution, not a research project itself — there is no build system, compiled code, or test suite.
 
 ## Installation
 
 ```bash
-bash install.sh        # copies skills/* to ~/.claude/skills/
-# Or manually: cp -r skills/* ~/.claude/skills/
+# As a plugin (recommended)
+claude plugin install trellis
+
+# As standalone skills (fallback — no namespacing or versioning)
+bash install.sh
 ```
 
 ## Repository Structure
 
+- `.claude-plugin/plugin.json` — Plugin manifest (name, version, metadata).
 - `skills/` — Five Claude Code skills, each defined as `SKILL.md` (YAML frontmatter + Markdown prompt):
   - `init-research-project/` — Scaffolds a new project (auto, interactive, or dataset mode). Includes `templates/gitignore`.
   - `generate-companions/` — Converts raw files (PDFs, .qsf, .docx) into machine-readable `.ext.md` companions.
@@ -22,7 +26,7 @@ bash install.sh        # copies skills/* to ~/.claude/skills/
   - `process-reviews/` — Handles R&R rounds: ingests review PDFs, drafts revision strategy.
   - `assemble-release/` — Builds public replication package from private repo with PII scanning.
 - `docs/QUICK_REFERENCE.md` — User-facing cheat sheet for the toolkit.
-- `install.sh` — Copies skills to `~/.claude/skills/`.
+- `install.sh` — Fallback: copies skills to `~/.claude/skills/` as standalone skills.
 
 ## Skill Authoring Conventions
 
@@ -48,7 +52,7 @@ Skills assume this researcher environment:
 
 - **Vault** (`~/research-data-vault/`) — PII, credentials. Never in git.
 - **Private repo** — Materials, docs, analysis, manuscripts. Daily work happens here.
-- **Public release** (`_release/`) — Just `manuscript/`, stripped of private content. Built by `/assemble-release`.
+- **Public release** (`_release/`) — Just `manuscript/`, stripped of private content. Built by `/trellis:assemble-release`.
 
 ## Key Conventions in Generated Projects
 

@@ -6,36 +6,38 @@ You're a quantitative social scientist using Claude Code for analysis and writin
 
 This toolkit fixes that. It provides opinionated defaults for how a research project should be organized, with clear alternatives when your situation is different. It gives you:
 
-- **`/init-research-project`** — Scaffold a new project with a structure that both you and Claude can navigate.
-- **`/generate-companions`** — Turn your PDFs, Qualtrics files, and emails into Markdown that Claude can actually read.
-- **`/check-project`** — Find gaps: missing documentation, stale companions, empty directories.
-- **`/process-reviews`** — Handle a new round of R&R: transcribe reviews, draft a revision strategy.
-- **`/assemble-release`** — Build a clean public replication package from your private repo.
+- **`/trellis:init-research-project`** — Scaffold a new project with a structure that both you and Claude can navigate.
+- **`/trellis:generate-companions`** — Turn your PDFs, Qualtrics files, and emails into Markdown that Claude can actually read.
+- **`/trellis:check-project`** — Find gaps: missing documentation, stale companions, empty directories.
+- **`/trellis:process-reviews`** — Handle a new round of R&R: transcribe reviews, draft a revision strategy.
+- **`/trellis:assemble-release`** — Build a clean public replication package from your private repo.
 
 Every project you create gets CLAUDE.md files that teach Claude how your project works — not just the directory tree, but the *logic* of it. Where the data comes from. What the survey measures. Why the manuscript is structured the way it is.
 
 ## Install
 
-Copy the skills to your global Claude Code skills directory:
+### As a plugin (recommended)
 
 ```bash
-# Clone the repo
-git clone https://github.com/simonfriis/trellis.git
-cd trellis
-
-# Install skills globally (available in all projects)
-cp -r skills/* ~/.claude/skills/
-
-# Verify installation
-# In Claude Code, type: /init-research-project
+claude plugin install trellis
 ```
 
-That's it. The skills are now available in every Claude Code session.
+Skills become available as `/trellis:init-research-project`, `/trellis:generate-companions`, etc. Plugin installation gives you namespacing (no conflicts with other skills) and versioned updates.
+
+### As standalone skills (fallback)
+
+```bash
+git clone https://github.com/simonfriis/trellis.git
+cd trellis
+bash install.sh
+```
+
+This copies skills directly to `~/.claude/skills/`. Skills are available as `/init-research-project`, `/generate-companions`, etc. — shorter names, but no namespacing or versioning.
 
 ## Your First Project in 5 Minutes
 
 ```
-> /init-research-project
+> /trellis:init-research-project
 ```
 
 Claude will show you a proposed project structure, ask a few questions if you want to customize, and then create everything. You'll have:
@@ -49,7 +51,7 @@ Claude will show you a proposed project structure, ask a few questions if you wa
 Drop your Qualtrics `.qsf` file into `materials/instruments/`, then:
 
 ```
-> /generate-companions materials/instruments
+> /trellis:generate-companions materials/instruments
 ```
 
 Claude reads every raw file in the directory, creates a Markdown companion next to each one, and reports what it did. Now Claude can reason about your survey instruments in every future session.
@@ -128,7 +130,7 @@ A project doesn't exist in isolation. Here's the recommended architecture for yo
 │       └── ...                     ← Output of /assemble-release
 │
 └── ~/.claude/
-    └── skills/                     ← This toolkit (global, works everywhere)
+    └── plugins/                    ← This toolkit lives here (installed as plugin)
 ```
 
 ### Why three layers?
@@ -148,7 +150,7 @@ If multiple projects use the same dataset (say, a panel survey with multiple wav
 - Can be published independently with its own DOI
 - Is consumed by project repos via DVC import or path configuration
 
-This toolkit includes `/init-research-project --dataset` to scaffold a shared dataset repo.
+This toolkit includes `/trellis:init-research-project --dataset` to scaffold a shared dataset repo.
 
 ## Alternative Workflows
 
@@ -182,41 +184,41 @@ The setup above is opinionated. Here are alternatives for each design decision, 
 
 | Approach | When to use it |
 |----------|---------------|
-| **Release script** `/assemble-release` (recommended) | Most academic projects. Publish at discrete milestones. |
+| **Release script** `/trellis:assemble-release` (recommended) | Most academic projects. Publish at discrete milestones. |
 | **git subtree push** | If you want continuous sync between private and public. |
 | **Manual assembly** | One-off publications. |
 
 ## Skills Reference
 
-### `/init-research-project [name]`
+### `/trellis:init-research-project [name]`
 
 Scaffolds a new research project. In auto mode, creates the default template immediately. In interactive mode, asks about your setup.
 
 **Modes:**
-- **Auto** (default): `> /init-research-project my-project`
-- **Interactive**: `> /init-research-project my-project --interactive`
-- **Dataset**: `> /init-research-project my-dataset --dataset`
+- **Auto** (default): `> /trellis:init-research-project my-project`
+- **Interactive**: `> /trellis:init-research-project my-project --interactive`
+- **Dataset**: `> /trellis:init-research-project my-dataset --dataset`
 
 Interactive mode asks about: companion convention, shared datasets, data sensitivity level, target journal. Always previews the template before creating.
 
-### `/generate-companions [directory]`
+### `/trellis:generate-companions [directory]`
 
 Scans a directory for raw files without machine-readable companions. Spawns parallel agents to create them.
 
 **Examples:**
-- `> /generate-companions materials/` — Process all materials
-- `> /generate-companions materials/instruments` — Just instruments
-- `> /generate-companions materials/submissions/round-1` — Just this round of reviews
+- `> /trellis:generate-companions materials/` — Process all materials
+- `> /trellis:generate-companions materials/instruments` — Just instruments
+- `> /trellis:generate-companions materials/submissions/round-1` — Just this round of reviews
 
-### `/check-project`
+### `/trellis:check-project`
 
 Audits the project for completeness. Reports: missing companions, stale companions (source newer than `.md`), empty required documentation, unfilled template placeholders.
 
-### `/process-reviews`
+### `/trellis:process-reviews`
 
 Guides you through processing a new round of reviews. Creates companions for review PDFs, drafts a revision strategy, updates submission history.
 
-### `/assemble-release`
+### `/trellis:assemble-release`
 
 Builds the public replication package. Copies `manuscript/` into `_release/`, runs PII safety checks, reports what's included and excluded.
 

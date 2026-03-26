@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # ============================================================
-# install.sh — Install Research Project Toolkit skills
+# install.sh — Install Trellis skills as standalone Claude Code skills
+# ============================================================
+# NOTE: The preferred installation method is as a plugin:
+#   claude plugin install trellis
+# This script is a fallback that installs skills directly into
+# ~/.claude/skills/ (no namespacing, no versioning).
 # ============================================================
 set -euo pipefail
 
@@ -8,7 +13,10 @@ SKILLS_DIR="${HOME}/.claude/skills"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SOURCE_DIR="${SCRIPT_DIR}/skills"
 
-echo "Installing Research Project Toolkit skills..."
+echo "Installing Trellis skills (standalone mode)..."
+echo ""
+echo "TIP: For plugin installation (recommended), use:"
+echo "  claude plugin install trellis"
 echo ""
 
 # Ensure skills directory exists

@@ -1,0 +1,11 @@
+{
+  "name": "trellis",
+  "version": "1.0.0",
+  "description": "Claude Code-native research scaffolding for quantitative social scientists. Five skills for project initialization, document conversion, auditing, revision management, and publication.",
+  "author": {
+    "name": "Simon Friis"
+  },
+  "repository": "https://github.com/simonfriis/trellis",
+  "license": "MIT",
+  "keywords": ["research", "social-science", "scaffolding", "academic", "quarto"]
+}
