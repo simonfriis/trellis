@@ -176,7 +176,7 @@ Raw artifacts and their machine-readable companions.
 
 ## What goes here
 Place raw files (.qsf, .pdf, .docx, .eml, .png) in the appropriate subdirectory.
-Then run `/generate-companions` to create Markdown companions.
+Then run the `generate-companions` skill to create Markdown companions.
 
 ## Companion convention
 - Double extension: `filename.ext.md` is derived from `filename.ext`

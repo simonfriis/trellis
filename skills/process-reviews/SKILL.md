@@ -19,7 +19,7 @@ If review files are already present, list them. If not, tell the user to add the
 
 ## Step 2: Generate Companions
 
-For each PDF/DOCX in the round directory, create a `.pdf.md` companion using the `/generate-companions` approach. For reviewer reports specifically, structure as:
+For each PDF/DOCX in the round directory, create a `.pdf.md` companion using the same approach as the `generate-companions` skill. For reviewer reports specifically, structure as:
 
 ```markdown
 <!-- DERIVED: source=reviewer-1.pdf, generated=YYYY-MM-DD, generator=claude -->

@@ -63,7 +63,7 @@ Git:                ✓ Clean working tree
 
 ── Details ──────────────────────────
 
-MISSING COMPANIONS (run /generate-companions):
+MISSING COMPANIONS (run the generate-companions skill):
   materials/instruments/main-survey.qsf
   materials/ethics/irb-approval.pdf
   materials/ethics/consent-form.pdf
@@ -79,7 +79,7 @@ UNFILLED DOCUMENTATION:
   manuscript/data/DATA_SOURCES.md — still has template text
 
 NEXT STEPS:
-  1. Run /generate-companions to create missing companions
+  1. Run the generate-companions skill to create missing companions
   2. Edit docs/overview.md with your project description
   3. Copy config/data_paths.R.example → config/data_paths.R
   4. Run renv::init() in manuscript/
