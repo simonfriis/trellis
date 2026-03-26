@@ -22,7 +22,7 @@ bash install.sh
 - `skills/` — Five Claude Code skills, each defined as `SKILL.md` (YAML frontmatter + Markdown prompt):
   - `init-research-project/` — Scaffolds a new project (auto, interactive, or dataset mode). Includes `templates/gitignore`.
   - `generate-companions/` — Converts raw files (PDFs, .qsf, .docx) into machine-readable `.ext.md` companions.
-  - `check-project/` — Audits project health (7 checks: structure, companions, docs, config, renv, git).
+  - `check-project/` — Audits project health (7 checks: structure, missing companions, stale companions, docs, config, renv, git).
   - `process-reviews/` — Handles R&R rounds: ingests review PDFs, drafts revision strategy.
   - `assemble-release/` — Builds public replication package from private repo with PII scanning.
 - `docs/QUICK_REFERENCE.md` — User-facing cheat sheet for the toolkit.
